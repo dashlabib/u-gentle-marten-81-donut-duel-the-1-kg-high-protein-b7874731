@@ -20,7 +20,11 @@ TIPS: 1) Hold oil at 175C - cooler soaks in greasy, hotter burns outside, raw in
 
 
 def main() -> None:
-    out_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    base = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if base:
+        out_path = base.rstrip("/") + "/entry.txt"
+    else:
+        out_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(RECIPE)
